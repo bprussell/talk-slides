@@ -1,0 +1,14 @@
+id: use-http-client
+language: typescript
+severity: error
+message: Use httpClient from src/lib/http instead of raw fetch().
+note: |
+  httpClient has the same call shape as fetch() and adds a timeout, retries,
+  the service auth header, and request logging.
+    import { httpClient } from "../lib/http";
+    const response = await httpClient(url, init);
+rule:
+  pattern: fetch($$$ARGS)
+fix: httpClient($$$ARGS)
+ignores:
+  - src/lib/http.ts

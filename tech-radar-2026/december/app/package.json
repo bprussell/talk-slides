@@ -1,0 +1,19 @@
+{
+  "name": "ast-grep-demo",
+  "version": "1.0.0",
+  "description": "Demo: moving agent instructions into ast-grep checks",
+  "scripts": {
+    "check": "ast-grep scan",
+    "fix": "ast-grep scan --update-all",
+    "typecheck": "tsc --noEmit",
+    "scene:before": "node scripts/scene.mjs before",
+    "scene:after": "node scripts/scene.mjs after"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@ast-grep/cli": "^0.51.1",
+    "@types/node": "^26.6.6",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

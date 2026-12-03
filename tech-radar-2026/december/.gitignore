@@ -1,0 +1,7 @@
+node_modules/
+# Copied in by scripts/scene.mjs
+app/CLAUDE.md
+app/.claude/
+app/rules/
+app/sgconfig.yml
+podcast/segments/
