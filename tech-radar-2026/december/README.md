@@ -9,6 +9,12 @@ into Delete / Enforce / Keep → enforce the important one with a 12-line ast-gr
 Claude Code hook → the agent breaks the rule, the hook catches it, and the agent fixes its
 own code.
 
+## Slides
+
+Open [`slides.html`](slides.html) in a browser. Use the arrow keys or click to move between
+slides, press **N** for speaker notes and **F** for full screen. It's a static copy of the
+Claude Design deck; `assets/` holds the logo it uses.
+
 ## Layout
 
 The agent runs in `app/`. Everything else is presenter material and lives outside `app/`,
@@ -26,6 +32,8 @@ so the agent can't read the answer while it explores the codebase.
 | `scenes/after/settings.json` | Claude Code settings that register the hook |
 | `scripts/scene.mjs` | Copies a scene into `app/` and resets `app/src/` |
 | `docs/triage.md` | Presenter notes for the triage slide |
+| `search-demo/checkout.ts` | The `console.log` variants for the live ripgrep vs. ast-grep search |
+| `search-demo/console-rules.yml` | Example ast-grep rules, from a basic pattern to constraints and `has` |
 | `RUNBOOK.md` | Step-by-step demo script with prompts and fallbacks |
 
 ## Setup (once)
