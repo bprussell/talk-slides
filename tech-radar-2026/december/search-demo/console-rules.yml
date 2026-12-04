@@ -1,0 +1,61 @@
+# Example ast-grep rules for checkout.ts, from simplest to most specific.
+# Several rules can share one file when separated by "---".
+#
+# Run them:          ast-grep scan -r console-rules.yml checkout.ts
+# Review the fixes:  add -i to accept or skip each one interactively
+# Each finding is labeled with its rule id, e.g. error[no-console-log].
+
+# 1. The basic rule: one pattern, one message, one fix.
+#    $$$ARGS matches any number of arguments, so all six calls match,
+#    including the stray space and the call split across lines.
+id: no-console-log
+language: typescript
+severity: error
+message: Use the logger instead of console.log.
+rule:
+  pattern: console.log($$$ARGS)
+fix: logger.debug($$$ARGS)
+
+---
+# 2. A metavariable plus a constraint.
+#    $M matches any method name; the regex limits it to debug-style methods.
+#    Same six hits as rule 1 here, but it would also catch console.debug and
+#    console.info, while console.error on line 41 stays allowed.
+id: no-debug-console
+language: typescript
+severity: warning
+message: Remove debug console.$M calls before shipping.
+rule:
+  pattern: console.$M($$$ARGS)
+constraints:
+  M:
+    regex: ^(log|debug|info)$
+
+---
+# 3. Constrain an argument by its node kind.
+#    Only matches calls whose first argument is a string label
+#    (lines 23 and 29), and sends those to logger.info instead.
+id: labeled-console-log
+language: typescript
+severity: hint
+message: Labeled logs belong in logger.info.
+rule:
+  pattern: console.log($LABEL, $$$REST)
+constraints:
+  LABEL:
+    kind: string
+fix: logger.info($LABEL, $$$REST)
+
+---
+# 4. A relational rule: match by what the code contains, not only its shape.
+#    "has" looks inside the match. This flags only the log that does
+#    extra work (a .map call) just to print something: line 35.
+id: no-work-in-log
+language: typescript
+severity: warning
+message: This log computes a value just to print it. Compute it once, or drop the log.
+rule:
+  pattern: console.log($$$ARGS)
+  has:
+    pattern: $LIST.map($$$)
+    stopBy: end
